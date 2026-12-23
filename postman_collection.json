@@ -1,16 +1,54 @@
 {
   "info": {
-    "name": "Práctica REST · DummyJSON productos",
-    "description": "Solicitudes para las actividades A y C del taller. Las mutaciones son simuladas y no persisten cambios.",
+    "_postman_id": "c14c82c1-6f5e-4e49-9d31-53d232f8024b",
+    "name": "Taller consumo API REST - DummyJSON",
+    "description": "Pruebas guiadas de endpoints GET, POST y DELETE. Las mutaciones usan datos ficticios y DummyJSON no persiste los cambios.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    { "key": "baseUrl", "value": "https://dummyjson.com", "type": "string" }
+  ],
   "item": [
-    {"name":"A1 · Colección (limit=5)","request":{"method":"GET","url":"https://dummyjson.com/products?limit=5"}},
-    {"name":"A2 · Producto individual (id=1)","request":{"method":"GET","url":"https://dummyjson.com/products/1"}},
-    {"name":"A3 · Búsqueda (phone)","request":{"method":"GET","url":"https://dummyjson.com/products/search?q=phone"}},
-    {"name":"A4 · ID inexistente (404)","request":{"method":"GET","url":"https://dummyjson.com/products/999999"}},
-    {"name":"C1 · POST producto ficticio","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Producto de práctica\",\n  \"price\": 24.5,\n  \"category\": \"demo\"\n}","options":{"raw":{"language":"json"}}},"url":"https://dummyjson.com/products/add"}},
-    {"name":"C2 · DELETE producto 1 (simulado)","request":{"method":"DELETE","url":"https://dummyjson.com/products/1"}},
-    {"name":"C3 · GET producto 1 otra vez","request":{"method":"GET","url":"https://dummyjson.com/products/1"}}
+    {
+      "name": "Actividad A - GET colección (5 productos)",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products?limit=5", "description": "Observar products, total, skip y limit." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('La colección responde HTTP 200', function () { pm.response.to.have.status(200); });", "pm.test('La respuesta contiene cinco productos', function () { const data = pm.response.json(); pm.expect(data.products).to.be.an('array').with.lengthOf(5); pm.expect(data).to.have.property('total'); });"] } }]
+    },
+    {
+      "name": "Actividad A - GET producto 1",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products/1", "description": "Observar el objeto individual y los campos id, title, category y price." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('El producto individual responde HTTP 200', function () { pm.response.to.have.status(200); });", "pm.test('La respuesta contiene los campos de producto', function () { const data = pm.response.json(); pm.expect(data).to.have.property('id', 1); pm.expect(data).to.have.property('title'); pm.expect(data).to.have.property('price'); });"] } }]
+    },
+    {
+      "name": "Actividad A - GET búsqueda phone",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products/search?q=phone", "description": "Observar el arreglo products y los metadatos de búsqueda." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('La búsqueda responde HTTP 200', function () { pm.response.to.have.status(200); });", "pm.test('La respuesta contiene arreglo de productos y total', function () { const data = pm.response.json(); pm.expect(data.products).to.be.an('array'); pm.expect(data).to.have.property('total'); });"] } }]
+    },
+    {
+      "name": "Actividad A - GET producto inexistente 999999",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products/999999", "description": "Observar la respuesta HTTP de recurso inexistente. El 404 es una respuesta del servidor, no un error de conexión." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('El recurso inexistente responde HTTP 404', function () { pm.response.to.have.status(404); });", "pm.test('La respuesta explica el error', function () { const data = pm.response.json(); pm.expect(data).to.have.property('message'); });"] } }]
+    },
+    {
+      "name": "Actividad C - POST producto ficticio",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Producto de práctica REST\",\n  \"price\": 24.5,\n  \"category\": \"demo\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/products/add",
+        "description": "Envia datos inventados para la práctica. DummyJSON simula la creación y no incorpora el producto a la colección persistente."
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('POST responde con estado satisfactorio de creación', function () { pm.response.to.have.status(201); });", "pm.test('La respuesta incluye un producto con ID y título', function () { const data = pm.response.json(); pm.expect(data).to.have.property('id'); pm.expect(data).to.have.property('title', 'Producto de práctica REST'); });"] } }]
+    },
+    {
+      "name": "Actividad C - DELETE producto 1 (simulado)",
+      "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/products/1", "description": "DummyJSON devuelve isDeleted y deletedOn, pero simula la eliminación y no cambia el catálogo persistente." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('DELETE responde HTTP 200', function () { pm.response.to.have.status(200); });", "pm.test('La respuesta marca la eliminación simulada', function () { const data = pm.response.json(); pm.expect(data).to.have.property('isDeleted', true); pm.expect(data).to.have.property('deletedOn'); });"] } }]
+    },
+    {
+      "name": "Actividad C - GET producto 1 después de DELETE",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/products/1", "description": "La consulta vuelve a encontrar el producto porque el DELETE de DummyJSON no es persistente." },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('El producto sigue disponible después del DELETE simulado', function () { pm.response.to.have.status(200); const data = pm.response.json(); pm.expect(data).to.have.property('id', 1); pm.expect(data).to.have.property('title'); });"] } }]
+    }
   ]
 }
