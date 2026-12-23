@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Práctica guiada de consumo de la API REST pública DummyJSON.">
+  <title>Catálogo API · Práctica REST</title>
+  <link rel="preconnect" href="https://dummyjson.com">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#inicio"><span class="brand-mark">API</span><span>Laboratorio REST <small>Ingeniería Web</small></span></a><a class="doc-link" href="https://dummyjson.com/docs/products" target="_blank" rel="noreferrer">Documentación ↗</a></header>
+  <main id="inicio">
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">PRÁCTICA GUIADA · CONSUMO DE API</p><h1>Productos de DummyJSON</h1><p class="intro">Consulta un servicio REST público y observa cómo una respuesta JSON se convierte en información clara para el usuario.</p><button class="primary" id="load-products" type="button">Consultar productos <span aria-hidden="true">→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="cube">{ }</div><span class="float-tag tag-get">GET /products</span><span class="float-tag tag-json">JSON · HTTP</span></div></section>
+    <section class="catalog section-card" aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">RESPUESTA DEL SERVICIO</p><h2 id="catalog-title">Catálogo de productos</h2></div><span id="result-count" class="count-pill">Aún sin consultar</span></div><p id="status" class="status" role="status" aria-live="polite">Presiona «Consultar productos» para enviar una solicitud GET.</p><div id="products" class="product-grid"></div></section>
+    <section class="lab section-card" aria-labelledby="lab-title"><div class="section-heading"><div><p class="eyebrow">ACTIVIDAD C · MÉTODOS HTTP</p><h2 id="lab-title">Prueba una solicitud</h2></div><span class="sandbox-pill">Entorno simulado</span></div><p class="lab-intro">Elige una operación para observar el método, el código de estado y el cuerpo devuelto por la API.</p><div class="actions"><button class="secondary" type="button" data-action="post">POST · Crear producto ficticio</button><button class="secondary" type="button" data-action="delete">DELETE · Producto 1</button><button class="secondary" type="button" data-action="check">GET · Comprobar producto 1</button></div><div id="request-status" class="request-status" role="status" aria-live="polite">Sin solicitudes en esta sección.</div><pre id="response" class="response" aria-label="Respuesta JSON">Selecciona una operación para ver aquí el resultado.</pre><p class="note">DummyJSON simula POST y DELETE: sus respuestas sirven para practicar, pero no guardan cambios permanentes.</p></section>
+    <section class="method-strip" aria-label="Resumen de métodos"><div><b>GET</b><span>Consultar recursos</span></div><div><b>POST</b><span>Enviar o crear datos</span></div><div><b>DELETE</b><span>Solicitar eliminación</span></div><div><b>JSON</b><span>Formato de intercambio</span></div></section>
+  </main>
+  <footer>Práctica académica · La información y las operaciones provienen de un servicio de demostración.</footer>
+</body>
+</html>

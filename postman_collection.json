@@ -1,0 +1,16 @@
+{
+  "info": {
+    "name": "Práctica REST · DummyJSON productos",
+    "description": "Solicitudes para las actividades A y C del taller. Las mutaciones son simuladas y no persisten cambios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {"name":"A1 · Colección (limit=5)","request":{"method":"GET","url":"https://dummyjson.com/products?limit=5"}},
+    {"name":"A2 · Producto individual (id=1)","request":{"method":"GET","url":"https://dummyjson.com/products/1"}},
+    {"name":"A3 · Búsqueda (phone)","request":{"method":"GET","url":"https://dummyjson.com/products/search?q=phone"}},
+    {"name":"A4 · ID inexistente (404)","request":{"method":"GET","url":"https://dummyjson.com/products/999999"}},
+    {"name":"C1 · POST producto ficticio","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\n  \"title\": \"Producto de práctica\",\n  \"price\": 24.5,\n  \"category\": \"demo\"\n}","options":{"raw":{"language":"json"}}},"url":"https://dummyjson.com/products/add"}},
+    {"name":"C2 · DELETE producto 1 (simulado)","request":{"method":"DELETE","url":"https://dummyjson.com/products/1"}},
+    {"name":"C3 · GET producto 1 otra vez","request":{"method":"GET","url":"https://dummyjson.com/products/1"}}
+  ]
+}
